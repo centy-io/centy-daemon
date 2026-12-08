@@ -141,9 +141,8 @@ async fn test_create_organization_invalid_slug() {
 #[tokio::test]
 async fn test_list_organizations_empty() {
     let _lock = acquire_lock();
-    let orgs = list_organizations().await.expect("Should list orgs");
-    // Just verify it returns without error - orgs is a valid vec
-    let _ = orgs.len();
+    // Just verify it returns without error
+    list_organizations().await.expect("Should list orgs");
 }
 
 #[tokio::test]
